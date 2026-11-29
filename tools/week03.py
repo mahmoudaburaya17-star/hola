@@ -30,6 +30,26 @@ DAYS[12] = {
  "quiz": quiz("«لبن» بالإسباني؟", [("A", "Agua"), ("B", "Leche"), ("C", "Pan")]),
 }
 
+DAYS[13] = {
+ "lesson-1": cover("أيام الأسبوع", "بالإسباني", "", "Los días de la semana"),
+ "lesson-2": cards("اسأل عن اليوم", [("¿Qué día es hoy?", "النهاردة إيه؟"), ("Hoy es lunes.", "النهاردة الإثنين")],
+                   f"{lt('hoy')} = النهاردة · {lt('mañana')} = بكرة"),
+ "lesson-3": rows("أول 4 أيام", [("الإثنين", "lunes"), ("الثلاثاء", "martes"), ("الأربعاء", "miércoles"),
+                                 ("الخميس", "jueves")]),
+ "lesson-4": rows("باقي الأسبوع", [("الجمعة", "viernes"), ("السبت", "sábado"), ("الأحد", "domingo")],
+                  "الأسبوع في إسبانيا بيبدأ يوم الإثنين، وأسماء الأيام بحرف صغير"),
+ "carousel-1": cover("أيام الأسبوع", "بالإسباني", "", "اسحب ←"),
+ "carousel-2": rows("1", [("الإثنين", "lunes"), ("الثلاثاء", "martes")]),
+ "carousel-3": rows("2", [("الأربعاء", "miércoles"), ("الخميس", "jueves")]),
+ "carousel-4": rows("3", [("الجمعة", "viernes"), ("السبت", "sábado")]),
+ "carousel-5": cards("يوم إجازتك", [("el domingo", "يوم الأحد"), ("el fin de semana", "نهاية الأسبوع")],
+                     f"{lt('el')} قبل اسم اليوم = في يوم كذا: {lt('el lunes')}"),
+ "carousel-6": cover(lt("Mi día favorito"), lt("es ___"), "", "اكتب يومك المفضل في الكومنتات"),
+ "words": rows("كلمات اليوم", [("الإثنين", "Lunes"), ("الثلاثاء", "Martes"), ("الأربعاء", "Miércoles"),
+                               ("الخميس", "Jueves"), ("الجمعة", "Viernes"), ("السبت", "Sábado"), ("الأحد", "Domingo")]),
+ "quiz": quiz("«الجمعة» بالإسباني؟", [("A", "Jueves"), ("B", "Viernes"), ("C", "Sábado")]),
+}
+
 if __name__ == "__main__":
     out = sys.argv[1]
     days = [int(x) for x in sys.argv[2:]] or sorted(DAYS)
