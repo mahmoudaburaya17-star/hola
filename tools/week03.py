@@ -50,6 +50,26 @@ DAYS[13] = {
  "quiz": quiz("«الجمعة» بالإسباني؟", [("A", "Jueves"), ("B", "Viernes"), ("C", "Sábado")]),
 }
 
+DAYS[14] = {
+ "lesson-1": cover("شهور السنة", "بالإسباني", "", "Los meses del año"),
+ "lesson-2": cards("اسأل عن الشهر", [("¿En qué mes estamos?", "إحنا في أنهي شهر؟"), ("Estamos en diciembre.", "إحنا في ديسمبر")],
+                   f"{lt('el mes')} = الشهر · {lt('el año')} = السنة"),
+ "lesson-3": rows("أول 6 شهور", [("يناير", "enero"), ("فبراير", "febrero"), ("مارس", "marzo"),
+                                 ("أبريل", "abril"), ("مايو", "mayo"), ("يونيو", "junio")]),
+ "lesson-4": rows("آخر 6 شهور", [("يوليو", "julio"), ("أغسطس", "agosto"), ("سبتمبر", "septiembre"),
+                                 ("أكتوبر", "octubre"), ("نوفمبر", "noviembre"), ("ديسمبر", "diciembre")],
+                  "أسماء الشهور بحرف صغير في الإسباني"),
+ "carousel-1": cover("شهور السنة", "بالإسباني", "", "اسحب ←"),
+ "carousel-2": rows("1", [("يناير", "enero"), ("فبراير", "febrero"), ("مارس", "marzo")]),
+ "carousel-3": rows("2", [("أبريل", "abril"), ("مايو", "mayo"), ("يونيو", "junio")]),
+ "carousel-4": rows("3", [("يوليو", "julio"), ("أغسطس", "agosto"), ("سبتمبر", "septiembre")]),
+ "carousel-5": rows("4", [("أكتوبر", "octubre"), ("نوفمبر", "noviembre"), ("ديسمبر", "diciembre")]),
+ "carousel-6": cover(lt("Mi cumpleaños es en ___"), "", "", "اكتب شهر عيد ميلادك في الكومنتات"),
+ "words": rows("كلمات اليوم", [("يناير", "Enero"), ("مارس", "Marzo"), ("يونيو", "Junio"),
+                               ("سبتمبر", "Septiembre"), ("نوفمبر", "Noviembre"), ("ديسمبر", "Diciembre")]),
+ "quiz": quiz("«مارس» بالإسباني؟", [("A", "Mayo"), ("B", "Marzo"), ("C", "Junio")]),
+}
+
 if __name__ == "__main__":
     out = sys.argv[1]
     days = [int(x) for x in sys.argv[2:]] or sorted(DAYS)
