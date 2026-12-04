@@ -70,6 +70,25 @@ DAYS[14] = {
  "quiz": quiz("«مارس» بالإسباني؟", [("A", "Mayo"), ("B", "Marzo"), ("C", "Junio")]),
 }
 
+DAYS[15] = {
+ "lesson-1": cover("أفعال أساسية", "بالإسباني", "", "Verbos básicos"),
+ "lesson-2": rows("ser = يكون", [("أنا", "yo soy"), ("إنت", "tú eres"), ("هو / هي", "él / ella es")],
+                  "نستخدمه للاسم والجنسية والمهنة"),
+ "lesson-3": rows("tener = عنده", [("أنا عندي", "yo tengo"), ("إنت عندك", "tú tienes"), ("هو عنده", "él tiene")],
+                  "Tengo hambre = أنا جعان"),
+ "lesson-4": rows("ir = يروح", [("أنا بروح", "yo voy"), ("إنت بتروح", "tú vas"), ("هو بيروح", "él va")],
+                  "Voy a casa = أنا رايح البيت"),
+ "carousel-1": cover("أفعال أساسية", "بالإسباني", "", "اسحب ←"),
+ "carousel-2": rows("ser", [("أنا مصري", "Soy egipcio"), ("إنت طالب", "Eres estudiante")]),
+ "carousel-3": rows("tener", [("عندي أخ", "Tengo un hermano"), ("عندك وقت؟", "¿Tienes tiempo?")]),
+ "carousel-4": rows("ir", [("رايح الشغل", "Voy al trabajo"), ("رايح فين؟", "¿Adónde vas?")]),
+ "carousel-5": rows("querer", [("عايز قهوة", "Quiero un café"), ("عايز إيه؟", "¿Qué quieres?")]),
+ "carousel-6": cover(lt("Quiero aprender ___"), "", "", "كمّل الجملة في الكومنتات"),
+ "words": rows("كلمات اليوم", [("أنا", "Yo"), ("إنت", "Tú"), ("يكون", "Ser"), ("عنده", "Tener"),
+                               ("يروح", "Ir"), ("يريد", "Querer")]),
+ "quiz": quiz("«أنا عندي» بالإسباني؟", [("A", "Soy"), ("B", "Tengo"), ("C", "Voy")]),
+}
+
 if __name__ == "__main__":
     out = sys.argv[1]
     days = [int(x) for x in sys.argv[2:]] or sorted(DAYS)
