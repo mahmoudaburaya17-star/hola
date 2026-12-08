@@ -89,6 +89,43 @@ DAYS[15] = {
  "quiz": quiz("«أنا عندي» بالإسباني؟", [("A", "Soy"), ("B", "Tengo"), ("C", "Voy")]),
 }
 
+DAYS[16] = {
+ "lesson-1": cover("الساعة", "بالإسباني", "", "La hora"),
+ "lesson-2": cards("اسأل عن الساعة", [("¿Qué hora es?", "الساعة كام؟"), ("Es la una.", "الساعة واحدة")],
+                   f"الواحدة: {lt('Es la una')} · غيرها: {lt('Son las ...')}"),
+ "lesson-3": rows("أمثلة", [("الساعة اتنين", "Son las dos"), ("الساعة تلاتة", "Son las tres"),
+                            ("الساعة خمسة", "Son las cinco")]),
+ "lesson-4": rows("الدقايق", [("ونص", "y media"), ("وربع", "y cuarto"), ("إلا ربع", "menos cuarto")],
+                  "Son las tres y media = الساعة تلاتة ونص"),
+ "carousel-1": cover("الساعة", "بالإسباني", "", "اسحب ←"),
+ "carousel-2": rows("1", [("الساعة كام؟", "¿Qué hora es?"), ("الساعة واحدة", "Es la una")]),
+ "carousel-3": rows("2", [("الساعة اتنين", "Son las dos"), ("الساعة تلاتة", "Son las tres")]),
+ "carousel-4": rows("3", [("ونص", "y media"), ("وربع", "y cuarto"), ("إلا ربع", "menos cuarto")]),
+ "carousel-5": rows("4", [("الصبح", "de la mañana"), ("العصر / المغرب", "de la tarde"), ("بالليل", "de la noche")]),
+ "carousel-6": cover(lt("Me levanto a las ___"), "", "", "قول بتصحى الساعة كام في الكومنتات"),
+ "words": rows("كلمات اليوم", [("الساعة", "La hora"), ("ونص", "Y media"), ("وربع", "Y cuarto"),
+                               ("إلا ربع", "Menos cuarto"), ("الصبح", "Mañana"), ("بالليل", "Noche")]),
+ "quiz": quiz("«ونص» بالإسباني؟", [("A", "y cuarto"), ("B", "y media"), ("C", "menos cuarto")]),
+}
+
+DAYS[17] = {
+ "lesson-1": cover("أماكن في المدينة", "بالإسباني", "", "Lugares de la ciudad"),
+ "lesson-2": cards("اسأل عن مكان", [("¿Dónde está la farmacia?", "فين الصيدلية؟"), ("Está cerca.", "قريبة")],
+                   f"{lt('cerca')} = قريب · {lt('lejos')} = بعيد"),
+ "lesson-3": rows("أماكن", [("البنك", "el banco"), ("المستشفى", "el hospital"), ("الصيدلية", "la farmacia")]),
+ "lesson-4": rows("أماكن تانية", [("السوبر ماركت", "el supermercado"), ("المطعم", "el restaurante"),
+                                  ("المدرسة", "la escuela")], "el للمذكر · la للمؤنث"),
+ "carousel-1": cover("أماكن في المدينة", "بالإسباني", "", "اسحب ←"),
+ "carousel-2": rows("1", [("البنك", "el banco"), ("المستشفى", "el hospital")]),
+ "carousel-3": rows("2", [("الصيدلية", "la farmacia"), ("المدرسة", "la escuela")]),
+ "carousel-4": rows("3", [("السوبر ماركت", "el supermercado"), ("المطعم", "el restaurante")]),
+ "carousel-5": rows("4", [("قريب", "cerca"), ("بعيد", "lejos"), ("على اليمين", "a la derecha")]),
+ "carousel-6": cover(lt("Mi lugar favorito es ___"), "", "", "اكتب مكانك المفضل في الكومنتات"),
+ "words": rows("كلمات اليوم", [("البنك", "Banco"), ("المستشفى", "Hospital"), ("الصيدلية", "Farmacia"),
+                               ("المطعم", "Restaurante"), ("قريب", "Cerca"), ("بعيد", "Lejos")]),
+ "quiz": quiz("«الصيدلية» بالإسباني؟", [("A", "Banco"), ("B", "Hospital"), ("C", "Farmacia")]),
+}
+
 if __name__ == "__main__":
     out = sys.argv[1]
     days = [int(x) for x in sys.argv[2:]] or sorted(DAYS)
