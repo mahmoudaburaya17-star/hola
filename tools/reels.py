@@ -150,3 +150,29 @@ def dialog_reel(cfg, outdir):
 <div class='title1' style='font-size:110px;margin-top:60px'><span class='o'>Hola</span> أهلاً</div><div class='small'>إسباني بالعربي.. صح من أول كلمة</div>"""))
     ev.append(("ding",a+.05,None))
     return render(cfg["file"],st,ev,outdir)
+
+# ---------- HOOK reel (short, situation-based: hook -> 3 phrases -> comment question)
+def hook_reel(cfg, outdir):
+    outdir=os.path.abspath(outdir); os.makedirs(outdir,exist_ok=True)
+    st=[]; ev=[]; t=0.0
+    def add(sid,d,html):
+        nonlocal t; st.append((sid,d,html)); t+=d; return t-d
+    a=add("hook",2.6,page(f"<div class='title1' style='margin-top:420px;font-size:100px'>{cfg['hook']}</div>"
+        f"<div class='es' style='font-size:{cfg.get('hook_size',84)}px;margin-top:90px;white-space:normal;max-width:940px'>{cfg['hook_es']}</div>"))
+    ev.append(("pop",a+.1,None))
+    def pst(p,s):
+        return page(f"""<div style='height:260px'></div><div class='tag'>{p['tag']}</div>
+<div class='es' style='font-size:{p['size']}px;white-space:normal;max-width:960px'>{p['es']}</div>
+<div class='pron{hide(s>=2)}' style='font-size:84px;margin-top:70px'>{p['pron']}</div>
+<div class='mean{hide(s>=2)}' style='font-size:100px;margin-top:30px'>{p['mean']}</div>""")
+    for i,p in enumerate(cfg["phrases"],1):
+        a=add(f"p{i}A",2.0,pst(p,1)); add(f"p{i}B",2.0,pst(p,2))
+        ev.append(("pop",a+.05,None))
+        tts(p["say"],"ef_dora",0.8,f"{outdir}/p{i}.wav"); tts(p["say"],"ef_dora",0.95,f"{outdir}/p{i}b.wav")
+        ev.append(("voice",a+.4,f"{outdir}/p{i}.wav")); ev.append(("voice",a+2.3,f"{outdir}/p{i}b.wav"))
+    a=add("cta",3.6,page(f"""<div style='margin-top:210px'>{LOGO}</div>
+<div class='title1' style='font-size:84px;margin-top:60px'>{cfg['cta']}</div>
+<svg width='90' height='90' viewBox='0 0 90 90' style='margin-top:40px'><path d='M45 10 V70 M20 46 L45 72 L70 46' fill='none' stroke='#FFA51F' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>
+<div class='small' style='margin-top:50px'>تابعنا: <span class='o ltr'>Hola</span> أهلاً · إسباني بالعربي</div>"""))
+    ev.append(("ding",a+.05,None))
+    return render(cfg["file"],st,ev,outdir)
